@@ -1,0 +1,28 @@
+{
+  "name": "oni-change",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "本机缺氧存档与复制人修改器",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "inspect": "node scripts/inspect-save.js",
+    "test:browser": "node scripts/browser-check.js",
+    "test:editor-regressions-browser": "node scripts/editor-regression-browser-check.js",
+    "test:geysers-browser": "node scripts/geyser-browser-check.js",
+    "test:progression-browser": "node scripts/progression-browser-check.js",
+    "test:replace-browser": "node scripts/replace-browser-check.js",
+    "test:saves-browser": "node scripts/saves-browser-check.js",
+    "test:routines-browser": "node scripts/routines-browser-check.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "oni-save-parser": "14.0.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

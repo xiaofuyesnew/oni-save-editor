@@ -1,0 +1,1467 @@
+{
+  "source": "ONI build 740622, Skills constructor and generated TechTree GraphML",
+  "skills": [
+    {
+      "id": "Mining1",
+      "key": "JUNIOR_MINER",
+      "group": "Mining",
+      "requires": [],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Mining2",
+      "key": "MINER",
+      "group": "Mining",
+      "requires": [
+        "Mining1"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Mining3",
+      "key": "SENIOR_MINER",
+      "group": "Mining",
+      "requires": [
+        "Mining2"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Mining4",
+      "key": "MASTER_MINER",
+      "group": "Mining",
+      "requires": [
+        "Mining3"
+      ],
+      "model": "Minion",
+      "dlc": "EXPANSION1_ID"
+    },
+    {
+      "id": "Building1",
+      "key": "JUNIOR_BUILDER",
+      "group": "Building",
+      "requires": [],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Building2",
+      "key": "BUILDER",
+      "group": "Building",
+      "requires": [
+        "Building1"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Building3",
+      "key": "SENIOR_BUILDER",
+      "group": "Building",
+      "requires": [
+        "Building2"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Farming1",
+      "key": "JUNIOR_FARMER",
+      "group": "Farming",
+      "requires": [],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Farming2",
+      "key": "FARMER",
+      "group": "Farming",
+      "requires": [
+        "Farming1"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Farming3",
+      "key": "SENIOR_FARMER",
+      "group": "Farming",
+      "requires": [
+        "Farming2"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Ranching1",
+      "key": "RANCHER",
+      "group": "Ranching",
+      "requires": [
+        "Farming1"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Ranching2",
+      "key": "SENIOR_RANCHER",
+      "group": "Ranching",
+      "requires": [
+        "Ranching1"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Researching1",
+      "key": "JUNIOR_RESEARCHER",
+      "group": "Research",
+      "requires": [],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Researching2",
+      "key": "RESEARCHER",
+      "group": "Research",
+      "requires": [
+        "Researching1"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "AtomicResearch",
+      "key": "NUCLEAR_RESEARCHER",
+      "group": "Research",
+      "requires": [
+        "Researching2"
+      ],
+      "model": "Minion",
+      "dlc": "EXPANSION1_ID"
+    },
+    {
+      "id": "Researching4",
+      "key": "NUCLEAR_RESEARCHER",
+      "group": "Research",
+      "requires": [
+        "Researching2"
+      ],
+      "model": "Minion",
+      "dlc": "EXPANSION1_ID",
+      "deprecated": true
+    },
+    {
+      "id": "Researching3",
+      "key": "SENIOR_RESEARCHER",
+      "group": "Research",
+      "requires": [
+        "Researching2"
+      ],
+      "model": "Minion",
+      "dlc": null,
+      "baseOnly": true
+    },
+    {
+      "id": "Astronomy",
+      "key": "SENIOR_RESEARCHER",
+      "group": "Research",
+      "requires": [
+        "Researching1"
+      ],
+      "model": "Minion",
+      "dlc": "EXPANSION1_ID"
+    },
+    {
+      "id": "SpaceResearch",
+      "key": "SPACE_RESEARCHER",
+      "group": "Research",
+      "requires": [
+        "Astronomy"
+      ],
+      "model": "Minion",
+      "dlc": "EXPANSION1_ID"
+    },
+    {
+      "id": "RocketPiloting1",
+      "key": "ROCKETPILOT",
+      "group": "Rocketry",
+      "requires": [],
+      "model": "Minion",
+      "dlc": "EXPANSION1_ID"
+    },
+    {
+      "id": "RocketPiloting2",
+      "key": "SENIOR_ROCKETPILOT",
+      "group": "Rocketry",
+      "requires": [
+        "RocketPiloting1",
+        "Astronomy"
+      ],
+      "model": "Minion",
+      "dlc": "EXPANSION1_ID"
+    },
+    {
+      "id": "Cooking1",
+      "key": "JUNIOR_COOK",
+      "group": "Cooking",
+      "requires": [],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Cooking2",
+      "key": "COOK",
+      "group": "Cooking",
+      "requires": [
+        "Cooking1"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Cooking3",
+      "key": "SENIOR_COOK",
+      "group": "Cooking",
+      "requires": [
+        "Cooking2"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Arting1",
+      "key": "JUNIOR_ARTIST",
+      "group": "Art",
+      "requires": [],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Arting2",
+      "key": "ARTIST",
+      "group": "Art",
+      "requires": [
+        "Arting1"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Arting3",
+      "key": "MASTER_ARTIST",
+      "group": "Art",
+      "requires": [
+        "Arting2"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Hauling1",
+      "key": "HAULER",
+      "group": "Hauling",
+      "requires": [],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Hauling2",
+      "key": "MATERIALS_MANAGER",
+      "group": "Hauling",
+      "requires": [
+        "Hauling1"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "ThermalSuits",
+      "key": "SUIT_DURABILITY",
+      "group": "Suits",
+      "requires": [
+        "Hauling1"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Suits1",
+      "key": "SUIT_EXPERT",
+      "group": "Suits",
+      "requires": [
+        "ThermalSuits"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Technicals1",
+      "key": "MACHINE_TECHNICIAN",
+      "group": "Technicals",
+      "requires": [],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Technicals2",
+      "key": "POWER_TECHNICIAN",
+      "group": "Technicals",
+      "requires": [
+        "Technicals1"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Engineering1",
+      "key": "MECHATRONIC_ENGINEER",
+      "group": "Technicals",
+      "requires": [
+        "Hauling2",
+        "Technicals2"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Basekeeping1",
+      "key": "HANDYMAN",
+      "group": "Basekeeping",
+      "requires": [],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Basekeeping2",
+      "key": "PLUMBER",
+      "group": "Basekeeping",
+      "requires": [
+        "Basekeeping1"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Pyrotechnics",
+      "key": "PYROTECHNIC",
+      "group": "Basekeeping",
+      "requires": [
+        "Basekeeping2"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Astronauting1",
+      "key": "ASTRONAUTTRAINEE",
+      "group": "Suits",
+      "requires": [
+        "Researching3",
+        "Suits1"
+      ],
+      "model": "Minion",
+      "dlc": null,
+      "baseOnly": true
+    },
+    {
+      "id": "Astronauting2",
+      "key": "ASTRONAUT",
+      "group": "Suits",
+      "requires": [
+        "Astronauting1"
+      ],
+      "model": "Minion",
+      "dlc": null,
+      "baseOnly": true
+    },
+    {
+      "id": "Medicine1",
+      "key": "JUNIOR_MEDIC",
+      "group": "MedicalAid",
+      "requires": [],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Medicine2",
+      "key": "MEDIC",
+      "group": "MedicalAid",
+      "requires": [
+        "Medicine1"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Medicine3",
+      "key": "SENIOR_MEDIC",
+      "group": "MedicalAid",
+      "requires": [
+        "Medicine2"
+      ],
+      "model": "Minion",
+      "dlc": null
+    },
+    {
+      "id": "Swimming",
+      "key": "SWIMMER",
+      "group": "SwimmingSkills",
+      "requires": [],
+      "model": "Minion",
+      "dlc": "DLC5_ID"
+    },
+    {
+      "id": "Swimming2",
+      "key": "EXPERT_SWIMMER",
+      "group": "SwimmingSkills",
+      "requires": [
+        "Swimming"
+      ],
+      "model": "Minion",
+      "dlc": "DLC5_ID"
+    },
+    {
+      "id": "BionicsA1",
+      "key": "BIONICS_A1",
+      "group": "BionicSkills",
+      "requires": [],
+      "model": "BionicMinion",
+      "dlc": "DLC3_ID"
+    },
+    {
+      "id": "BionicsA2",
+      "key": "BIONICS_A2",
+      "group": "BionicSkills",
+      "requires": [
+        "BionicsA1"
+      ],
+      "model": "BionicMinion",
+      "dlc": "DLC3_ID"
+    },
+    {
+      "id": "BionicsA3",
+      "key": "BIONICS_A3",
+      "group": "BionicSkills",
+      "requires": [
+        "BionicsA2"
+      ],
+      "model": "BionicMinion",
+      "dlc": "DLC3_ID"
+    },
+    {
+      "id": "BionicsB1",
+      "key": "BIONICS_B1",
+      "group": "BionicSkills",
+      "requires": [],
+      "model": "BionicMinion",
+      "dlc": "DLC3_ID"
+    },
+    {
+      "id": "BionicsB2",
+      "key": "BIONICS_B2",
+      "group": "BionicSkills",
+      "requires": [
+        "BionicsB1"
+      ],
+      "model": "BionicMinion",
+      "dlc": "DLC3_ID"
+    },
+    {
+      "id": "BionicsC1",
+      "key": "BIONICS_C1",
+      "group": "BionicSkills",
+      "requires": [],
+      "model": "BionicMinion",
+      "dlc": "DLC3_ID"
+    },
+    {
+      "id": "BionicsC2",
+      "key": "BIONICS_C2",
+      "group": "BionicSkills",
+      "requires": [
+        "BionicsC1"
+      ],
+      "model": "BionicMinion",
+      "dlc": "DLC3_ID"
+    },
+    {
+      "id": "BionicsC3",
+      "key": "BIONICS_C3",
+      "group": "BionicSkills",
+      "requires": [
+        "BionicsB2",
+        "BionicsC2"
+      ],
+      "model": "BionicMinion",
+      "dlc": "DLC3_ID"
+    },
+    {
+      "id": "BionicsD1",
+      "key": "BIONICS_D1",
+      "group": "BionicSkills",
+      "requires": [],
+      "model": "BionicMinion",
+      "dlc": "DLC3_ID"
+    },
+    {
+      "id": "BionicsD2",
+      "key": "BIONICS_D2",
+      "group": "BionicSkills",
+      "requires": [
+        "BionicsD1"
+      ],
+      "model": "BionicMinion",
+      "dlc": "DLC3_ID"
+    }
+  ],
+  "graphs": [
+    {
+      "expansion": true,
+      "techs": {
+        "LogicControl": {
+          "requires": [
+            "InteriorDecor"
+          ]
+        },
+        "DupeTrafficControl": {
+          "requires": [
+            "LogicCircuits"
+          ]
+        },
+        "GenericSensors": {
+          "requires": [
+            "LogicControl"
+          ]
+        },
+        "InteriorDecor": {
+          "requires": []
+        },
+        "Artistry": {
+          "requires": [
+            "InteriorDecor"
+          ]
+        },
+        "Clothing": {
+          "requires": [
+            "Artistry"
+          ]
+        },
+        "Luxury": {
+          "requires": [
+            "Clothing"
+          ]
+        },
+        "RefractiveDecor": {
+          "requires": [
+            "FineArt"
+          ]
+        },
+        "FineArt": {
+          "requires": [
+            "Artistry"
+          ]
+        },
+        "GlassFurnishings": {
+          "requires": [
+            "Luxury"
+          ]
+        },
+        "RenaissanceArt": {
+          "requires": [
+            "RefractiveDecor"
+          ]
+        },
+        "Suits": {
+          "requires": [
+            "Clothing",
+            "ImprovedGasPiping"
+          ]
+        },
+        "TravelTubes": {
+          "requires": [
+            "Suits"
+          ]
+        },
+        "GasPiping": {
+          "requires": []
+        },
+        "TemperatureModulation": {
+          "requires": [
+            "PressureManagement"
+          ]
+        },
+        "PressureManagement": {
+          "requires": [
+            "GasPiping"
+          ]
+        },
+        "HVAC": {
+          "requires": [
+            "TemperatureModulation"
+          ]
+        },
+        "ImprovedGasPiping": {
+          "requires": [
+            "PressureManagement"
+          ]
+        },
+        "Catalytics": {
+          "requires": [
+            "HVAC"
+          ]
+        },
+        "AdvancedFiltration": {
+          "requires": [
+            "LiquidPiping"
+          ]
+        },
+        "LiquidPiping": {
+          "requires": []
+        },
+        "SanitationSciences": {
+          "requires": [
+            "LiquidPiping"
+          ]
+        },
+        "SpaceGas": {
+          "requires": [
+            "PressureManagement"
+          ]
+        },
+        "Distillation": {
+          "requires": [
+            "AdvancedFiltration"
+          ]
+        },
+        "ImprovedLiquidPiping": {
+          "requires": [
+            "AdvancedFiltration"
+          ]
+        },
+        "ImprovedOxygen": {
+          "requires": [
+            "LiquidPiping"
+          ]
+        },
+        "LiquidTemperature": {
+          "requires": [
+            "ImprovedLiquidPiping"
+          ]
+        },
+        "PrecisionPlumbing": {
+          "requires": [
+            "LiquidTemperature"
+          ]
+        },
+        "MedicineIV": {
+          "requires": [
+            "MedicineIII"
+          ]
+        },
+        "MedicineIII": {
+          "requires": [
+            "MedicineII",
+            "AdvancedResearch"
+          ]
+        },
+        "MedicineII": {
+          "requires": [
+            "MedicineI"
+          ]
+        },
+        "MedicineI": {
+          "requires": []
+        },
+        "Smelting": {
+          "requires": [
+            "RefinedObjects"
+          ]
+        },
+        "HighTempForging": {
+          "requires": [
+            "Smelting"
+          ]
+        },
+        "AdvancedResearch": {
+          "requires": [
+            "Jobs"
+          ]
+        },
+        "Jobs": {
+          "requires": []
+        },
+        "Combustion": {
+          "requires": [
+            "PowerRegulation"
+          ]
+        },
+        "PowerRegulation": {
+          "requires": []
+        },
+        "Plastics": {
+          "requires": [
+            "ImprovedCombustion",
+            "SpaceCombustion"
+          ]
+        },
+        "ValveMiniaturization": {
+          "requires": [
+            "Plastics"
+          ]
+        },
+        "PrettyGoodConductors": {
+          "requires": [
+            "AdvancedPowerRegulation"
+          ]
+        },
+        "RenewableEnergy": {
+          "requires": [
+            "PrettyGoodConductors"
+          ]
+        },
+        "ImprovedCombustion": {
+          "requires": [
+            "Combustion"
+          ]
+        },
+        "AdvancedPowerRegulation": {
+          "requires": [
+            "Combustion"
+          ]
+        },
+        "Acoustics": {
+          "requires": [
+            "Combustion"
+          ]
+        },
+        "FarmingTech": {
+          "requires": []
+        },
+        "Agriculture": {
+          "requires": [
+            "FineDining"
+          ]
+        },
+        "FineDining": {
+          "requires": [
+            "FarmingTech"
+          ]
+        },
+        "Ranching": {
+          "requires": [
+            "FineDining"
+          ]
+        },
+        "LiquidFiltering": {
+          "requires": [
+            "ImprovedOxygen"
+          ]
+        },
+        "Screens": {
+          "requires": [
+            "RenaissanceArt",
+            "GlassFurnishings"
+          ]
+        },
+        "FlowRedirection": {
+          "requires": [
+            "SanitationSciences"
+          ]
+        },
+        "FoodRepurposing": {
+          "requires": [
+            "Agriculture"
+          ]
+        },
+        "ParallelAutomation": {
+          "requires": [
+            "GenericSensors"
+          ]
+        },
+        "Multiplexing": {
+          "requires": [
+            "DupeTrafficControl"
+          ]
+        },
+        "EnvironmentalAppreciation": {
+          "requires": [
+            "GlassFurnishings"
+          ]
+        },
+        "ArtificialFriends": {
+          "requires": [
+            "AdvancedResearch",
+            "BasicRefinement"
+          ]
+        },
+        "SpacePower": {
+          "requires": [
+            "Acoustics",
+            "PrettyGoodConductors"
+          ]
+        },
+        "NuclearResearch": {
+          "requires": [
+            "AdvancedResearch"
+          ]
+        },
+        "AdvancedNuclearResearch": {
+          "requires": [
+            "NuclearResearch"
+          ]
+        },
+        "PortableGasses": {
+          "requires": [
+            "GasPiping"
+          ]
+        },
+        "SpaceProgram": {
+          "requires": [
+            "AdvancedResearch"
+          ]
+        },
+        "CrashPlan": {
+          "requires": [
+            "SpaceProgram"
+          ]
+        },
+        "DurableLifeSupport": {
+          "requires": [
+            "CrashPlan",
+            "Smelting"
+          ]
+        },
+        "RoboticTools": {
+          "requires": [
+            "ArtificialFriends"
+          ]
+        },
+        "Jetpacks": {
+          "requires": [
+            "PrecisionPlumbing",
+            "TravelTubes"
+          ]
+        },
+        "HydrocarbonPropulsion": {
+          "requires": [
+            "ValveMiniaturization"
+          ]
+        },
+        "LiquidDistribution": {
+          "requires": [
+            "FlowRedirection"
+          ]
+        },
+        "GasDistribution": {
+          "requires": [
+            "ImprovedGasPiping",
+            "SpaceGas"
+          ]
+        },
+        "RadiationProtection": {
+          "requires": [
+            "MedicineIV",
+            "AdvancedNuclearResearch",
+            "LiquidFiltering"
+          ]
+        },
+        "NuclearRefinement": {
+          "requires": [
+            "RadiationProtection",
+            "HighTempForging",
+            "NuclearStorage"
+          ]
+        },
+        "AdvancedScanners": {
+          "requires": [
+            "DupeTrafficControl"
+          ]
+        },
+        "Monuments": {
+          "requires": [
+            "EnvironmentalAppreciation",
+            "Screens"
+          ]
+        },
+        "AdvancedSanitation": {
+          "requires": [
+            "LiquidDistribution",
+            "LiquidFiltering"
+          ]
+        },
+        "NuclearPropulsion": {
+          "requires": [
+            "Jetpacks",
+            "NuclearRefinement"
+          ]
+        },
+        "CryoFuelPropulsion": {
+          "requires": [
+            "NuclearPropulsion",
+            "BetterHydroCarbonPropulsion"
+          ]
+        },
+        "RefinedObjects": {
+          "requires": [
+            "BasicRefinement"
+          ]
+        },
+        "SpaceCombustion": {
+          "requires": [
+            "Combustion"
+          ]
+        },
+        "DirectedAirStreams": {
+          "requires": [
+            "PressureManagement"
+          ]
+        },
+        "Bioengineering": {
+          "requires": [
+            "FoodRepurposing"
+          ]
+        },
+        "BetterHydroCarbonPropulsion": {
+          "requires": [
+            "HydrocarbonPropulsion",
+            "RenewableEnergy"
+          ]
+        },
+        "HighPressureForging": {
+          "requires": [
+            "HighTempForging"
+          ]
+        },
+        "NotificationSystems": {
+          "requires": [
+            "AdvancedResearch"
+          ]
+        },
+        "NuclearStorage": {
+          "requires": [
+            "AdvancedNuclearResearch"
+          ]
+        },
+        "SkyDetectors": {
+          "requires": [
+            "NotificationSystems",
+            "SpaceProgram"
+          ]
+        },
+        "DairyOperation": {
+          "requires": [
+            "ValveMiniaturization",
+            "FinerDining"
+          ]
+        },
+        "FinerDining": {
+          "requires": [
+            "AnimalControl"
+          ]
+        },
+        "AnimalControl": {
+          "requires": [
+            "Agriculture",
+            "Ranching"
+          ]
+        },
+        "AnimalComfort": {
+          "requires": [
+            "AnimalControl"
+          ]
+        },
+        "DataScience": {
+          "requires": [
+            "AdvancedScanners"
+          ]
+        },
+        "AdvancedDistillation": {
+          "requires": [
+            "Distillation"
+          ]
+        },
+        "Missiles": {
+          "requires": [
+            "SkyDetectors"
+          ]
+        },
+        "LogicCircuits": {
+          "requires": [
+            "GenericSensors"
+          ]
+        },
+        "BasicRefinement": {
+          "requires": [
+            "Jobs"
+          ]
+        },
+        "SmartStorage": {
+          "requires": [
+            "BasicRefinement"
+          ]
+        },
+        "SolidTransport": {
+          "requires": [
+            "SmartStorage",
+            "AdvancedPowerRegulation"
+          ]
+        },
+        "SolidManagement": {
+          "requires": [
+            "SolidSpace"
+          ]
+        },
+        "SolidSpace": {
+          "requires": [
+            "SolidTransport"
+          ]
+        },
+        "HighVelocityTransport": {
+          "requires": [
+            "SolidSpace"
+          ]
+        },
+        "HighVelocityDestruction": {
+          "requires": [
+            "HighVelocityTransport"
+          ]
+        }
+      }
+    },
+    {
+      "expansion": false,
+      "techs": {
+        "LogicCircuits": {
+          "requires": [
+            "GenericSensors"
+          ]
+        },
+        "LogicControl": {
+          "requires": [
+            "InteriorDecor"
+          ]
+        },
+        "DupeTrafficControl": {
+          "requires": [
+            "LogicCircuits"
+          ]
+        },
+        "GenericSensors": {
+          "requires": [
+            "LogicControl"
+          ]
+        },
+        "InteriorDecor": {
+          "requires": []
+        },
+        "Artistry": {
+          "requires": [
+            "InteriorDecor"
+          ]
+        },
+        "Clothing": {
+          "requires": [
+            "Artistry"
+          ]
+        },
+        "Luxury": {
+          "requires": [
+            "Clothing"
+          ]
+        },
+        "RefractiveDecor": {
+          "requires": [
+            "FineArt"
+          ]
+        },
+        "FineArt": {
+          "requires": [
+            "Artistry"
+          ]
+        },
+        "GlassFurnishings": {
+          "requires": [
+            "Luxury"
+          ]
+        },
+        "RenaissanceArt": {
+          "requires": [
+            "RefractiveDecor"
+          ]
+        },
+        "Suits": {
+          "requires": [
+            "Clothing",
+            "ImprovedGasPiping"
+          ]
+        },
+        "TravelTubes": {
+          "requires": [
+            "Suits"
+          ]
+        },
+        "GasPiping": {
+          "requires": []
+        },
+        "TemperatureModulation": {
+          "requires": [
+            "PressureManagement"
+          ]
+        },
+        "PressureManagement": {
+          "requires": [
+            "GasPiping"
+          ]
+        },
+        "HVAC": {
+          "requires": [
+            "TemperatureModulation"
+          ]
+        },
+        "ImprovedGasPiping": {
+          "requires": [
+            "PressureManagement"
+          ]
+        },
+        "Catalytics": {
+          "requires": [
+            "HVAC"
+          ]
+        },
+        "AdvancedFiltration": {
+          "requires": [
+            "LiquidPiping"
+          ]
+        },
+        "LiquidPiping": {
+          "requires": []
+        },
+        "SanitationSciences": {
+          "requires": [
+            "LiquidPiping"
+          ]
+        },
+        "DirectedAirStreams": {
+          "requires": [
+            "PressureManagement"
+          ]
+        },
+        "Distillation": {
+          "requires": [
+            "AdvancedFiltration"
+          ]
+        },
+        "ImprovedLiquidPiping": {
+          "requires": [
+            "AdvancedFiltration"
+          ]
+        },
+        "ImprovedOxygen": {
+          "requires": [
+            "LiquidPiping"
+          ]
+        },
+        "LiquidTemperature": {
+          "requires": [
+            "ImprovedLiquidPiping"
+          ]
+        },
+        "PrecisionPlumbing": {
+          "requires": [
+            "LiquidTemperature"
+          ]
+        },
+        "MedicineIV": {
+          "requires": [
+            "MedicineIII"
+          ]
+        },
+        "MedicineIII": {
+          "requires": [
+            "MedicineII",
+            "AdvancedResearch"
+          ]
+        },
+        "MedicineII": {
+          "requires": [
+            "MedicineI"
+          ]
+        },
+        "MedicineI": {
+          "requires": []
+        },
+        "SmartStorage": {
+          "requires": [
+            "BasicRefinement"
+          ]
+        },
+        "SolidTransport": {
+          "requires": [
+            "SmartStorage",
+            "AdvancedPowerRegulation"
+          ]
+        },
+        "Smelting": {
+          "requires": [
+            "RefinedObjects"
+          ]
+        },
+        "HighTempForging": {
+          "requires": [
+            "Smelting"
+          ]
+        },
+        "AdvancedResearch": {
+          "requires": [
+            "Jobs"
+          ]
+        },
+        "BasicRefinement": {
+          "requires": [
+            "Jobs"
+          ]
+        },
+        "RefinedObjects": {
+          "requires": [
+            "BasicRefinement"
+          ]
+        },
+        "Jobs": {
+          "requires": []
+        },
+        "Combustion": {
+          "requires": [
+            "PowerRegulation"
+          ]
+        },
+        "PowerRegulation": {
+          "requires": []
+        },
+        "Plastics": {
+          "requires": [
+            "ImprovedCombustion"
+          ]
+        },
+        "ValveMiniaturization": {
+          "requires": [
+            "Plastics"
+          ]
+        },
+        "PrettyGoodConductors": {
+          "requires": [
+            "AdvancedPowerRegulation"
+          ]
+        },
+        "RenewableEnergy": {
+          "requires": [
+            "PrettyGoodConductors"
+          ]
+        },
+        "ImprovedCombustion": {
+          "requires": [
+            "Combustion"
+          ]
+        },
+        "AdvancedPowerRegulation": {
+          "requires": [
+            "Combustion"
+          ]
+        },
+        "Acoustics": {
+          "requires": [
+            "Combustion"
+          ]
+        },
+        "FarmingTech": {
+          "requires": []
+        },
+        "Agriculture": {
+          "requires": [
+            "FineDining"
+          ]
+        },
+        "FineDining": {
+          "requires": [
+            "FarmingTech"
+          ]
+        },
+        "AnimalControl": {
+          "requires": [
+            "Agriculture",
+            "Ranching"
+          ]
+        },
+        "Ranching": {
+          "requires": [
+            "FineDining"
+          ]
+        },
+        "FinerDining": {
+          "requires": [
+            "AnimalControl"
+          ]
+        },
+        "LiquidFiltering": {
+          "requires": [
+            "ImprovedOxygen"
+          ]
+        },
+        "Screens": {
+          "requires": [
+            "RenaissanceArt",
+            "GlassFurnishings"
+          ]
+        },
+        "FlowRedirection": {
+          "requires": [
+            "SanitationSciences"
+          ]
+        },
+        "FoodRepurposing": {
+          "requires": [
+            "Agriculture"
+          ]
+        },
+        "ParallelAutomation": {
+          "requires": [
+            "GenericSensors"
+          ]
+        },
+        "Multiplexing": {
+          "requires": [
+            "DupeTrafficControl"
+          ]
+        },
+        "EnvironmentalAppreciation": {
+          "requires": [
+            "GlassFurnishings"
+          ]
+        },
+        "SolidManagement": {
+          "requires": [
+            "SolidSpace"
+          ]
+        },
+        "NotificationSystems": {
+          "requires": [
+            "AdvancedResearch"
+          ]
+        },
+        "ArtificialFriends": {
+          "requires": [
+            "AdvancedResearch",
+            "BasicRefinement"
+          ]
+        },
+        "Monuments": {
+          "requires": [
+            "EnvironmentalAppreciation",
+            "Screens"
+          ]
+        },
+        "SolidSpace": {
+          "requires": [
+            "SolidTransport"
+          ]
+        },
+        "RoboticTools": {
+          "requires": [
+            "ArtificialFriends"
+          ]
+        },
+        "PortableGasses": {
+          "requires": [
+            "GasPiping"
+          ]
+        },
+        "DairyOperation": {
+          "requires": [
+            "ValveMiniaturization",
+            "FinerDining"
+          ]
+        },
+        "AnimalComfort": {
+          "requires": [
+            "AnimalControl"
+          ]
+        },
+        "GasDistribution": {
+          "requires": [
+            "ImprovedGasPiping"
+          ]
+        },
+        "LiquidDistribution": {
+          "requires": [
+            "FlowRedirection"
+          ]
+        },
+        "SkyDetectors": {
+          "requires": [
+            "DupeTrafficControl"
+          ]
+        },
+        "EnginesI": {
+          "requires": [
+            "BasicRocketry",
+            "Jetpacks"
+          ]
+        },
+        "BasicRocketry": {
+          "requires": [
+            "SkyDetectors"
+          ]
+        },
+        "CargoI": {
+          "requires": [
+            "BasicRocketry"
+          ]
+        },
+        "CargoII": {
+          "requires": [
+            "CargoI"
+          ]
+        },
+        "CargoIII": {
+          "requires": [
+            "CargoII"
+          ]
+        },
+        "EnginesII": {
+          "requires": [
+            "EnginesI"
+          ]
+        },
+        "EnginesIII": {
+          "requires": [
+            "EnginesII"
+          ]
+        },
+        "DataScienceBaseGame": {
+          "requires": [
+            "EnginesI"
+          ]
+        },
+        "AdvancedDistillation": {
+          "requires": [
+            "Distillation"
+          ]
+        },
+        "Jetpacks": {
+          "requires": [
+            "PrecisionPlumbing",
+            "TravelTubes"
+          ]
+        },
+        "Missiles": {
+          "requires": [
+            "PrecisionPlumbing"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+import { chromium } from '@playwright/test';
+import assert from 'node:assert/strict';
+import * as fs from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve, sep } from 'node:path';
+import { createApp } from '../src/server.js';
+import { discoverSaves } from '../src/saves.js';
+import { deleteSaveFolder } from '../src/delete-save.js';
+import { parseDocument } from '../src/parser.js';
+import { describeDuplicants } from '../src/duplicants.js';
+
+const found = (await discoverSaves()).saves;
+const reference = process.env.ONI_TEST_SAVE || found.find(s => s.info.numberOfDuplicants === 3 && s.info.numberOfCycles === 0)?.path || found[0]?.path;
+if (!reference) throw new Error('请设置 ONI_TEST_SAVE 指定参考文件');
+const original = await fs.readFile(reference);
+const directory = await fs.mkdtemp(join(tmpdir(), 'oni-folder-browser-'));
+const folderPath = join(directory, '殖民地测试'), neighborPath = join(directory, '殖民地测试-保留');
+await fs.mkdir(join(folderPath, 'auto_save'), { recursive: true });
+await fs.mkdir(neighborPath);
+const main = join(folderPath, '殖民地.sav'), auto = join(folderPath, 'auto_save', 'Cycle 1.sav');
+for (const path of [main, auto, join(folderPath, 'auto_save', 'Cycle 2.sav'), join(neighborPath, '殖民地.sav')]) await fs.writeFile(path, original);
+await fs.writeFile(`${main}.bak`, original); await fs.writeFile(join(folderPath, 'metadata.json'), '{}');
+await fs.writeFile(join(directory, 'container.txt'), 'keep container');
+const discover = () => discoverSaves({ roots: [directory], customRoot: directory });
+const initial = await discover(), folderId = initial.folders.find(f => f.path === folderPath).id;
+const neighborId = initial.folders.find(f => f.path === neighborPath).id, mainId = initial.saves.find(s => s.path === main).id;
+let denyNext = true, deletionCalls = 0;
+const logs = [];
+const app = createApp({ discover, logError: (...args) => logs.push(args), deleteFolder: async (...args) => {
+  deletionCalls++;
+  if (args[0].id === folderId && denyNext) {
+    return deleteSaveFolder(...args, { ...fs, rm: async path => {
+      denyNext = false;
+      throw Object.assign(new Error('injected permission failure'), { code: 'EPERM', syscall: 'rmdir', path });
+    } });
+  }
+  return deleteSaveFolder(...args);
+} });
+await new Promise(resolve => app.listen(0, '127.0.0.1', resolve));
+const executablePath = process.env.BROWSER_PATH || ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
+let browser;
+const errors = [];
+try {
+  browser = await chromium.launch({ executablePath, headless: true });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(`http://127.0.0.1:${app.address().port}`);
+  await page.locator('#identity-name').waitFor({ timeout: 60000 });
+  await page.locator('#loading').waitFor({ state: 'hidden' });
+  await page.locator('#choose-save').click();
+  // Explicitly load the main file; discovery orders files by their real mtime.
+  await page.locator(`[data-save="${mainId}"]`).click();
+  await page.locator('#loading').waitFor({ state: 'hidden' });
+  await page.locator('#name-input').fill('文件夹删除后保留的修改');
+  await page.locator('#nav-saves').click();
+  assert.equal(await page.locator('[data-delete-folder]').count(), 2);
+  assert.equal(await page.locator('[data-delete-save]').count(), 0);
+  assert.equal(await page.locator(`[data-folder="${folderId}"] [data-save]`).count(), 3);
+  assert.match(await page.locator(`[data-folder="${folderId}"]`).textContent(), /3 个存档.*1 个备份.*5 个文件/s);
+  await page.locator('#save-search').fill('auto_save');
+  assert.equal(await page.locator('[data-delete-folder]').count(), 1);
+  assert.equal(await page.locator('[data-save]').count(), 2);
+  await page.locator(`[data-delete-folder="${folderId}"]`).click();
+  assert.equal(await page.locator('#delete-save-path').textContent(), folderPath);
+  assert.match(await page.locator('#delete-save-note').textContent(), /全部内容.*auto_save.*\.bak/s);
+  assert.match(await page.locator('#delete-save-count').textContent(), /3 个存档.*1 个备份.*5 个文件/s);
+  assert.ok(await page.locator('#delete-save-current').isVisible());
+  await page.locator('#delete-save-cancel').click();
+  assert.equal(deletionCalls, 0); assert.deepEqual(await fs.readFile(main), original);
+
+  // Confirmation includes the entire folder even when search shows two files.
+  await page.locator(`[data-delete-folder="${folderId}"]`).click();
+  await fs.appendFile(auto, 'external update');
+  let responseEvent = page.waitForResponse(r => r.url().endsWith('/api/delete-save-folder'));
+  await page.locator('#delete-save-confirm').click();
+  assert.equal((await responseEvent).status(), 409);
+  await page.locator('#delete-save-error').waitFor();
+  assert.match(await page.locator('#delete-save-error').textContent(), /更新.*刷新/s);
+  await page.locator('#delete-save-cancel').click();
+  await page.locator('#refresh-saves').click();
+  await page.waitForFunction(() => !document.querySelector('#refresh-saves').disabled);
+  await page.locator(`[data-delete-folder="${folderId}"]`).click();
+  responseEvent = page.waitForResponse(r => r.url().endsWith('/api/delete-save-folder'));
+  await page.locator('#delete-save-confirm').click();
+  assert.equal((await responseEvent).status(), 403);
+  await page.locator('#delete-save-error').waitFor();
+  assert.match(await page.locator('#delete-save-error').textContent(), /EPERM.*rmdir.*node\.exe/s);
+  assert.equal(logs.length, 2); assert.deepEqual(await fs.readFile(main), original);
+  assert.ok(await page.locator('#delete-save-confirm').isEnabled());
+  await fs.mkdir('test-results', { recursive: true });
+  await page.screenshot({ path: 'test-results/saves-folder-delete-error.png' });
+
+  await page.route('**/api/saves', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'injected refresh failure' }) }));
+  responseEvent = page.waitForResponse(r => r.url().endsWith('/api/delete-save-folder'));
+  await page.locator('#delete-save-confirm').click();
+  assert.equal((await responseEvent).status(), 200);
+  await page.locator('#delete-save-dialog').waitFor({ state: 'hidden' });
+  await page.locator('#loading').waitFor({ state: 'hidden' });
+  await assert.rejects(fs.stat(folderPath), { code: 'ENOENT' });
+  assert.match(await page.locator('#saves-error').textContent(), /刷新存档列表失败/);
+  assert.match(await page.locator('#toast').textContent(), /已删除文件夹.*全部内容.*列表刷新失败/);
+  await page.locator('#save-search').fill('');
+  assert.equal(await page.locator('[data-delete-folder]').count(), 1);
+  assert.deepEqual(await fs.readFile(join(neighborPath, '殖民地.sav')), original);
+  await page.unroute('**/api/saves');
+  await page.locator('#refresh-saves').click();
+  await page.waitForFunction(() => !document.querySelector('#refresh-saves').disabled);
+  assert.ok(await page.locator('#saves-error').isHidden());
+  assert.ok(await page.locator('#replace-button').isDisabled());
+  await page.locator('#save-dialog .close-dialog').click();
+  assert.equal(await page.locator('#name-input').inputValue(), '文件夹删除后保留的修改');
+  const downloadEvent = page.waitForEvent('download'); await page.locator('#export-button').click();
+  const download = await downloadEvent;
+  assert.equal(describeDuplicants(parseDocument(await fs.readFile(await download.path())).save)[0].name, '文件夹删除后保留的修改');
+  await page.locator('#loading').waitFor({ state: 'hidden' });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('#choose-save').click();
+  assert.ok(await page.locator(`[data-delete-folder="${neighborId}"]`).isVisible());
+  assert.ok(await page.evaluate(() => document.querySelector('#save-dialog').scrollWidth <= document.querySelector('#save-dialog').clientWidth + 1));
+  await page.screenshot({ path: 'test-results/saves-folder-management-mobile.png' });
+  await page.locator(`[data-delete-folder="${neighborId}"]`).click();
+  assert.ok(await page.locator('#delete-save-current').isHidden());
+  responseEvent = page.waitForResponse(r => r.url().endsWith('/api/delete-save-folder'));
+  await page.locator('#delete-save-confirm').click();
+  assert.equal((await responseEvent).status(), 200);
+  await page.locator('#delete-save-dialog').waitFor({ state: 'hidden' });
+  await page.locator('#loading').waitFor({ state: 'hidden' });
+  assert.match(await page.locator('#save-list').textContent(), /没有找到存档/);
+  assert.match(await page.locator('#save-location').textContent(), /0 个存档文件夹/);
+  assert.equal(await fs.readFile(join(directory, 'container.txt'), 'utf8'), 'keep container');
+  assert.equal(errors.length, 0, errors.join('\n'));
+  console.log(JSON.stringify({ ok: true, checks: ['one button per colony folder', 'autosaves and backups included', 'cancel', 'folder-wide stale protection', 'permission details and retry', 'whole-folder removal', 'preserved neighboring colony and container', 'refresh failure recovery', 'deleted-source export', 'mobile layout', 'empty list'], errors }, null, 2));
+} finally {
+  await browser?.close();
+  await new Promise(resolve => { app.close(resolve); app.closeAllConnections(); });
+  assert.ok(resolve(directory).startsWith(resolve(tmpdir()) + sep));
+  await fs.rm(directory, { recursive: true, force: true });
+}

@@ -1,0 +1,73 @@
+import { chromium } from '@playwright/test';
+import assert from 'node:assert/strict';
+import * as fs from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, join, resolve, sep } from 'node:path';
+import { createApp } from '../src/server.js';
+import { discoverSaves, readSaveHeader } from '../src/saves.js';
+import { parseDocument } from '../src/parser.js';
+import { describeDuplicants } from '../src/duplicants.js';
+import { describeSchedules } from '../src/routines.js';
+import { hashString } from '../src/progression.js';
+const entries=(await discoverSaves()).saves;
+const reference=process.env.ONI_TEST_SAVE||entries.find(s=>s.info.saveMinorVersion===37)?.path||entries[0]?.path;
+if(!reference)throw new Error('请设置 ONI_TEST_SAVE 指定参考存档');
+const source=await fs.readFile(reference),initial=parseDocument(source).save,dupes=describeDuplicants(initial),initialSchedules=describeSchedules(initial);
+const diggingPriority=dupes[0].priorities.find(p=>p.hash===hashString('Dig')).priority===5?0:5;
+const directory=await fs.mkdtemp(join(tmpdir(),'oni-routines-browser-')),path=join(directory,'工作饮食作息测试.sav');
+await fs.writeFile(path,source);
+const discover=async()=>({roots:[directory],saves:[{id:'fixture',name:basename(path),path:await fs.realpath(path),size:(await fs.stat(path)).size,modified:(await fs.stat(path)).mtime.toISOString(),info:await readSaveHeader(path),source:'测试副本'}]});
+const app=createApp({discover});await new Promise(resolve=>app.listen(0,'127.0.0.1',resolve));
+const executablePath=process.env.BROWSER_PATH||['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
+let browser;const errors=[];
+try {
+ browser=await chromium.launch({executablePath,headless:true});
+ const page=await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true});page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(`http://127.0.0.1:${app.address().port}`);await page.locator('#identity-name').waitFor({timeout:60000});await page.locator('#loading').waitFor({state:'hidden'});
+ await page.getByRole('tab',{name:'工作与饮食'}).click();
+ await page.getByLabel('挖掘工作优先级',{exact:true}).selectOption(String(diggingPriority));
+ await page.locator('[data-food="BasicPlantFood"]').uncheck();
+ assert.ok(await page.locator('#replace-button').isEnabled());
+ await page.getByRole('button',{name:'允许全部所列食物',exact:true}).click();assert.ok(await page.locator('[data-food="BasicPlantFood"]').isChecked());
+ await page.getByRole('button',{name:'禁止全部所列食物',exact:true}).click();assert.equal(await page.locator('[data-food]:checked').count(),0);
+ await page.getByRole('button',{name:'恢复食物限制',exact:true}).click();assert.ok(await page.locator('[data-food="BasicPlantFood"]').isChecked());
+ await page.locator('[data-food="BasicPlantFood"]').uncheck();
+ await page.locator('#add-duplicant').click();await page.locator('#duplicant-new-name').fill('继承工作饮食');await page.locator('#duplicant-create').click();
+ await page.getByRole('tab',{name:'工作与饮食'}).click();assert.equal(await page.getByLabel('挖掘工作优先级',{exact:true}).inputValue(),String(diggingPriority));assert.ok(!await page.locator('[data-food="BasicPlantFood"]').isChecked());
+ await page.locator('[data-food="MushBar"]').uncheck();
+ await fs.mkdir('test-results',{recursive:true});await page.screenshot({path:'test-results/personal-desktop.png',fullPage:true});
+ await page.locator('[data-workspace="routines"]').click();
+ assert.ok(await page.locator('#duplicants-workspace').isHidden());assert.equal(await page.locator('[data-schedule-block]').count(),24);
+ await page.locator('#schedule-name').fill('');assert.ok(await page.locator('#export-button').isDisabled());assert.ok(await page.locator('#replace-button').isDisabled());
+ await page.locator('#schedule-name').fill('浏览器作息');
+ await page.getByLabel('第 1 天第 1 段',{exact:true}).selectOption('Recreation');
+ await page.locator('#schedule-alarm').uncheck();
+ if(initialSchedules.schedules.length>1) {
+  await page.locator('#schedule-select').selectOption('1');assert.equal(await page.locator('[data-schedule-block]').count(),initialSchedules.schedules[1].blocks.length);
+  if(initialSchedules.schedules[1].blocks.length===72)await page.getByLabel('第 3 天第 24 段',{exact:true}).selectOption('Hygene');
+  await page.locator(`[data-schedule-member="${dupes[0].id}"]`).selectOption('1');
+  await page.locator('#schedule-select').selectOption('0');
+ }
+ await page.locator('#preview-button').click();const preview=await page.locator('#changes-list').textContent();assert.match(preview,/挖掘优先级/);assert.match(preview,/禁止食物/);assert.match(preview,/浏览器作息/);await page.getByRole('button',{name:'继续编辑',exact:true}).click();
+ await page.locator('#toast').waitFor({state:'hidden',timeout:10000});await page.screenshot({path:'test-results/schedules-desktop.png',fullPage:true});
+ const downloadEvent=page.waitForEvent('download');await page.locator('#export-button').click();const download=await downloadEvent;
+ const downloaded=await fs.readFile(await download.path());const saved=parseDocument(downloaded).save,savedDupes=describeDuplicants(saved),added=savedDupes.find(d=>d.name==='继承工作饮食');
+ assert.equal(savedDupes.length,dupes.length+1);assert.ok(added.forbiddenFoods.includes('MushBar'));assert.ok(added.forbiddenFoods.includes('BasicPlantFood'));assert.equal(added.priorities.find(p=>p.hash===hashString('Dig')).priority,diggingPriority);
+ const savedSchedules=describeSchedules(saved);assert.equal(savedSchedules.schedules[0].name,'浏览器作息');assert.equal(savedSchedules.schedules[0].blocks[0],'Recreation');assert.equal(savedSchedules.schedules[0].alarmActivated,false);
+ if(initialSchedules.schedules.length>1){assert.equal(savedSchedules.assignments.find(a=>a.duplicantId===added.id).scheduleId,'1');if(initialSchedules.schedules[1].blocks.length===72)assert.equal(savedSchedules.schedules[1].blocks[71],'Hygene');}
+ await page.locator('#loading').waitFor({state:'hidden'});
+ const responseEvent=page.waitForResponse(r=>r.url().endsWith('/api/replace'));await page.locator('#replace-button').click();const response=await responseEvent;assert.equal(response.status(),200,await response.text());
+ await page.locator('#loading').waitFor({state:'hidden',timeout:60000});assert.deepEqual(await fs.readFile(`${path}.bak`),source);assert.deepEqual(await fs.readFile(path),downloaded);
+ assert.equal(await page.locator('#changes-summary').textContent(),'尚未修改');assert.ok(await page.locator('#routines-workspace').isVisible());assert.equal(await page.locator('#schedule-name').inputValue(),'浏览器作息');
+ await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await page.locator('#toast').waitFor({state:'hidden',timeout:10000});await page.screenshot({path:'test-results/schedules-mobile.png',fullPage:true});
+ await page.locator('[data-workspace="duplicants"]').click();await page.getByRole('tab',{name:'工作与饮食'}).click();assert.equal(await page.getByLabel('挖掘工作优先级',{exact:true}).inputValue(),String(diggingPriority));assert.ok(!await page.locator('[data-food="BasicPlantFood"]').isChecked());assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await page.screenshot({path:'test-results/personal-mobile.png',fullPage:true});
+ await page.locator('[data-workspace="routines"]').click();await page.locator('#schedule-name').fill('临时改动');await page.locator('#schedule-reset').click();assert.equal(await page.locator('#schedule-name').inputValue(),'浏览器作息');assert.equal(await page.locator('#changes-summary').textContent(),'尚未修改');
+ const noOpEvent=page.waitForEvent('download');await page.locator('#export-button').click();assert.deepEqual(await fs.readFile(await (await noOpEvent).path()),downloaded);
+ assert.deepEqual(errors,[]);assert.deepEqual(await fs.readFile(reference),source);
+ console.log('Routines browser check passed: priorities, food restrictions, new duplicant inheritance, 24/72 block schedules, member assignment, validation/reset/preview, verified download and backup replacement/reload, mobile layouts and byte-exact no-op.');
+}finally {
+ await browser?.close();await new Promise(resolve=>app.close(resolve));
+ assert.ok(resolve(directory).startsWith(resolve(tmpdir())+sep));assert.ok(basename(directory).startsWith('oni-routines-browser-'));
+ await fs.rm(directory,{recursive:true,force:true});
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#202d31">
+  <title>缺氧存档工坊 · 存档编辑器</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="缺氧存档工坊首页"><span class="brand-mark">O<span>₂</span></span><span>缺氧存档工坊<small>COLONY WORKSHOP</small></span></a>
+    <div class="sidebar-label">工作空间</div>
+    <button class="nav-item active" id="nav-editor"><span data-icon="users"></span>复制人编辑器<span class="nav-count" id="nav-count">—</span></button>
+    <button class="nav-item" id="nav-geysers" aria-label="间歇泉与火山"><span data-icon="planet"></span>间歇泉与火山</button>
+    <button class="nav-item" id="nav-colony"><span data-icon="book"></span>科技与打印舱</button>
+    <button class="nav-item" id="nav-routines"><span data-icon="list"></span>作息表</button>
+    <button class="nav-item" id="nav-saves" aria-label="存档管理"><span data-icon="folder"></span>存档管理</button>
+    <button class="nav-item" id="nav-changes"><span data-icon="list"></span>修改记录<span id="change-dot"></span></button>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-label">当前殖民地</div>
+    <div class="sidebar-colony"><span class="colony-orbit" data-icon="planet"></span><strong id="side-colony">等待导入存档</strong><span id="side-cycle">开启你的殖民地工作台</span></div>
+    <div class="sidebar-bottom"><span class="local-dot"></span>本机运行 · 文件留在本机<small>OXYGEN NOT INCLUDED / SAVE EDITOR</small></div>
+  </aside>
+
+  <main>
+    <header class="topbar"><span>工作空间 <span class="crumb-slash">/</span> <strong id="workspace-title">复制人编辑器</strong></span><span class="version-pill">工坊 v0.5</span></header>
+    <div class="workspace">
+      <div class="page-heading"><div><div class="eyebrow">A LITTLE HELP FOR YOUR COLONY</div><h1 id="page-title">让每位复制人，发挥潜能<span class="orange-period">.</span></h1><p id="page-description">读取存档，调整属性，为下一周期做好准备。</p></div><button class="button secondary" id="import-button"><span data-icon="upload"></span>导入存档</button></div>
+
+      <section class="save-banner" aria-label="当前存档"><div class="save-emblem" data-icon="planet"></div><div class="save-main"><span class="section-kicker">当前存档</span><h2 id="save-title">正在寻找本机存档…</h2><div class="save-meta" id="save-meta">支持本地与 Steam 云存档</div></div><div class="save-stat"><strong id="cycle-count">—</strong><span>周期</span></div><div class="save-stat"><strong id="dupe-count">—</strong><span>复制人</span></div><button class="button quiet" id="choose-save">切换存档<span data-icon="chevron"></span></button></section>
+
+      <div class="workspace-switch" aria-label="编辑类别"><button class="button secondary selected" data-workspace="duplicants">复制人</button><button class="button secondary" data-workspace="geysers">间歇泉与火山</button><button class="button secondary" data-workspace="colony">科技与打印舱</button><button class="button secondary" data-workspace="routines">作息表</button></div>
+      <div id="duplicants-workspace">
+      <div class="editor-topline"><h2>复制人管理 <span id="roster-count" class="counter">0</span></h2><div class="inline-actions"><span class="subtle" id="file-status">等待载入</span><button class="button primary small" id="add-duplicant" disabled>＋ 新增复制人</button></div></div>
+      <div class="editor-layout">
+        <section class="roster-panel" aria-label="复制人列表"><label class="search-box"><span data-icon="search"></span><input id="dupe-search" type="search" placeholder="搜索复制人…" aria-label="搜索复制人"></label><div id="roster" class="roster"><div class="empty-state">导入存档后，复制人将出现在这里。</div></div><div class="roster-footer"><span data-icon="users"></span>每个小小的改变，都很重要。</div></section>
+        <section class="detail-panel" aria-label="复制人数据"><div id="detail-empty" class="detail-empty"><div class="empty-planet" data-icon="planet"></div><h3>你的殖民地，新的可能</h3><p>从本机存档中选择殖民地，或导入一个 .sav 文件。</p><button class="button primary" id="empty-open">浏览本机存档<span data-icon="arrow"></span></button></div><div id="detail" hidden></div></section>
+      </div>
+      </div>
+      <section id="geysers-workspace" hidden aria-label="间歇泉与火山编辑器">
+        <div class="editor-topline"><h2>间歇泉与火山 <span id="geyser-count" class="counter">0</span></h2><button class="button primary small" id="add-geyser" disabled>＋ 新增泉／火山</button></div>
+        <p id="geyser-capability" class="subtle"></p>
+        <div class="editor-layout geyser-layout">
+          <section class="roster-panel" aria-label="泉与火山列表"><label class="search-box"><span data-icon="search"></span><input id="geyser-search" type="search" placeholder="搜索名称、类型或星球…" aria-label="搜索泉与火山"></label><div id="geyser-roster" class="roster"></div></section>
+          <section class="detail-panel" aria-label="泉与火山数据"><div id="geyser-detail" class="geyser-detail"><div class="empty-state">导入存档后可查看或新增间歇泉与火山。</div></div></section>
+        </div>
+      </section>
+      <section id="colony-workspace" hidden aria-label="科技与打印舱编辑器">
+        <section class="colony-panel printing-panel"><div class="section-heading"><div><h2>打印舱等待时间</h2><p>每周期为 600 秒游戏时间。</p></div><button class="button quiet small" id="printing-reset" disabled>恢复原始值</button></div><div class="inline-actions"><label class="name-field"><span class="field-label">剩余游戏秒数</span><input class="field-input" id="printing-seconds" type="number" min="0" max="600000" step="any" disabled></label><button class="button primary small" id="printing-now" disabled>立即可打印</button></div><p id="printing-status" class="subtle">导入存档后可编辑。</p><p class="attribute-note">设置为 0 可立即打印；设置正数会恢复倒计时。需要殖民地已有可用打印舱。</p></section>
+        <section class="colony-panel"><div class="section-heading"><div><h2>科技研究 <span class="counter" id="research-count">0</span></h2><p id="research-target">导入存档后可查看。</p></div><div class="inline-actions"><button class="button secondary small" id="research-reset" disabled>恢复原始值</button><button class="button primary small" id="research-complete-all" disabled>完成全部科技</button></div></div><p class="attribute-note">勾选会补齐前置科技；取消会同时取消依赖它的后续科技，并清零这些项目的研究进度。已有建筑会保留。</p><div class="dialog-toolbar"><label class="search-box"><span data-icon="search"></span><input id="research-search" type="search" placeholder="搜索科技…" aria-label="搜索科技"></label><select id="research-filter" class="field-input" aria-label="筛选研究状态"><option value="all">全部科技</option><option value="incomplete">未完成</option><option value="complete">已完成</option></select></div><div id="research-list" class="research-list"></div></section>
+      </section>
+      <section id="routines-workspace" hidden aria-label="作息表编辑器">
+        <section class="colony-panel"><div class="section-heading"><div><h2>作息表</h2><p>安排工作、休息、就寝与洗浴时间。</p></div><button class="button secondary small" id="schedule-reset" disabled>恢复全部作息设置</button></div><label class="name-field"><span class="field-label">选择作息表</span><select id="schedule-select" class="field-input" disabled></select></label><div id="schedule-detail"><p class="subtle">导入存档后可编辑。</p></div></section>
+        <section class="colony-panel"><div class="section-heading"><div><h2>成员分配</h2><p>将已有复制人分配到存档中的作息表；新增复制人沿用模板修改后的作息分配。</p></div></div><div id="schedule-assignments" class="schedule-assignments"></div></section>
+      </section>
+      <div class="footnote"><span data-icon="shield"></span><span id="save-mode-note">可导出新文件，或备份后替换本机原存档。</span><button id="help-button">如何保存与载入<span data-icon="arrow"></span></button></div>
+    </div>
+    <footer class="actionbar"><div class="action-status"><span class="status-icon" data-icon="check"></span><div><strong id="changes-summary">尚未修改</strong><small id="changes-description">载入存档，开始编辑复制人</small></div></div><div class="action-buttons"><button class="button secondary" id="preview-button" disabled>预览修改</button><button class="button secondary" id="export-button" disabled><span data-icon="download"></span>导出存档</button><button class="button primary" id="replace-button" disabled><span data-icon="refresh"></span>备份并替换</button></div></footer>
+  </main>
+  <input id="file-input" type="file" accept=".sav" hidden>
+  <dialog id="duplicant-dialog"><div class="dialog-head"><h2>新增普通复制人</h2><button class="icon-button close-dialog" aria-label="关闭" data-icon="close"></button></div><div class="creation-form"><label class="name-field"><span class="field-label">选择模板复制人</span><select class="field-input" id="duplicant-template"></select></label><label class="name-field"><span class="field-label">新复制人姓名</span><input class="field-input" id="duplicant-new-name" maxlength="40" placeholder="为新成员取个名字"></label><p class="attribute-note">继承模板的外观、属性、特质、技能和兴趣，恢复良好生理状态。新成员会出现在模板的位置，请选位于安全基地内的复制人。装备、床位、携带物和任务关联会清空；日程表沿用模板。</p><p id="duplicant-creation-note" class="subtle"></p></div><div class="dialog-footer"><button class="button secondary close-dialog">取消</button><button class="button primary" id="duplicant-create">添加到编辑列表</button></div></dialog>
+  <dialog id="save-dialog" aria-labelledby="save-dialog-title"><div class="dialog-head"><div><span class="eyebrow">YOUR COLONIES</span><h2 id="save-dialog-title">存档管理</h2></div><button class="icon-button close-dialog" aria-label="关闭" data-icon="close"></button></div><div class="dialog-toolbar"><label class="search-box"><span data-icon="search"></span><input type="search" id="save-search" placeholder="搜索殖民地、存档名或路径…" aria-label="搜索存档"></label><button class="button secondary" id="refresh-saves"><span data-icon="refresh"></span>刷新</button></div><p class="save-management-note">按殖民地文件夹管理存档。删除文件夹会一并删除其中的全部存档、自动存档、.bak 备份和其他文件。</p><p class="save-management-error" id="saves-error" role="alert" hidden></p><div class="save-list" id="save-list"></div><div class="dialog-footer"><span id="save-location"></span><button class="button quiet" id="dialog-import">导入其他存档<span data-icon="upload"></span></button></div></dialog>
+  <dialog id="delete-save-dialog" aria-labelledby="delete-save-title" aria-describedby="delete-save-note"><div class="dialog-head"><div><span class="eyebrow">DELETE SAVE</span><h2 id="delete-save-title">删除整个存档文件夹？</h2></div><button class="icon-button close-dialog" aria-label="取消删除" data-icon="close"></button></div><div class="delete-save-details"><strong id="delete-save-name"></strong><p class="save-file-path" id="delete-save-path"></p><p id="delete-save-count"></p><p id="delete-save-note">将永久删除这个文件夹及其中的全部内容，包括手动存档、auto_save 自动存档和 .bak 备份，不会放入回收站。其他殖民地文件夹不受影响。请先退出游戏并等待 Steam 云同步结束；云存档可能被 Steam 同步恢复。</p><p id="delete-save-current" hidden>当前正在编辑的存档位于这个文件夹中。删除后，页面内的修改会保留，可导出为新存档；无法继续写回原文件。</p><p class="save-management-error" id="delete-save-error" role="alert" hidden></p></div><div class="dialog-footer"><button class="button secondary close-dialog" id="delete-save-cancel" autofocus>取消</button><button class="button danger" id="delete-save-confirm">确认删除整个文件夹</button></div></dialog>
+  <dialog id="changes-dialog"><div class="dialog-head"><div><span class="eyebrow">BEFORE THE NEXT CYCLE</span><h2>修改预览</h2></div><button class="icon-button close-dialog" aria-label="关闭" data-icon="close"></button></div><div id="changes-list" class="changes-list"></div><div class="dialog-footer"><span>所有修改将写入一个新存档。</span><button class="button secondary close-dialog">继续编辑</button></div></dialog>
+  <dialog id="help-dialog"><div class="dialog-head"><h2>在游戏中载入修改</h2><button class="icon-button close-dialog" aria-label="关闭" data-icon="close"></button></div><p class="help-note">从「存档管理」载入后，可点击「备份并替换」：原文件保留为原名加 .bak，新文件使用原名写回同一目录，界面自动重新载入。已有 .bak 会另存保留。浏览器导入的文件需要先从「存档管理」载入才能直接替换。</p><ol class="help-steps"><li>也可点击「导出存档」，下载带有 <code>-edited</code> 后缀的新文件。</li><li>将下载文件放入缺氧存档目录中的 <code>save_files</code> 文件夹，也可放入原殖民地文件夹。保留原存档以便恢复。</li><li>打开《缺氧》，进入「载入游戏」，选择修改后的存档。载入后确认数据，再在游戏内另存一次。</li></ol><p class="help-note">属性页显示存档中的基础等级；游戏内最终属性还会叠加特质、技能与状态效果。技能页支持学习、取消技能和修改兴趣；新增成员会继承模板数据。科技编辑会同步处理前置条件，打印舱等待时间使用游戏秒数。</p><div class="dialog-footer"><span>本机存档目录见「存档管理」。</span><button class="button secondary close-dialog">知道了</button></div></dialog>
+  <dialog id="replace-error-dialog" aria-labelledby="replace-error-title"><div class="dialog-head"><h2 id="replace-error-title">备份并替换失败</h2><button class="icon-button close-dialog" aria-label="关闭" data-icon="close"></button></div><p class="help-note" id="replace-error-detail"></p><div class="dialog-footer"><span>当前编辑仍保留，可以导出新文件。</span><div class="inline-actions"><button class="button secondary close-dialog">返回编辑</button><button class="button primary" id="replace-error-export">导出新存档</button></div></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="loading-overlay" id="loading" hidden><div class="loading-card"><span class="spinner"></span><strong id="loading-text">正在解析存档…</strong><span>读取你的殖民地数据</span></div></div>
+</body>
+</html>
